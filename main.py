@@ -18,6 +18,10 @@ MAX_USDT = float(os.getenv("MAX_TRADE_USDT", "10"))
 LEVERAGE = int(os.getenv("LEVERAGE", "1"))
 DB = os.getenv("DB_PATH", "/tmp/nexus_history.db")
 app = FastAPI(title="NEXUS AI", version="3.0")
+
+@app.get("/")
+def root():
+    return {"name":"NEXUS AI API","ok":True,"health":"/health","docs":"/docs","signal":"/api/signal"}
 pending = {}
 
 def db():
