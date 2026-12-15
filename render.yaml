@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexus-ai-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_TOKEN
+        generateValue: true
+      - key: BINANCE_TESTNET
+        value: "true"
+      - key: DEFAULT_SYMBOL
+        value: BTC/USDT
+      - key: TIMEFRAME
+        value: 5m
+      - key: MAX_TRADE_USDT
+        value: "10"
+      - key: LEVERAGE
+        value: "1"
